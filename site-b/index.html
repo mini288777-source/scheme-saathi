@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paperwork Desk — Documents &amp; Official Steps for Indian Schemes</title>
+    <link rel="agent-manifest" href="./agent-manifest.json" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./assistant.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">PD</span>
+          <div>
+            <h1 class="brand-title">Paperwork Desk</h1>
+            <p class="brand-sub">Open document checklists &amp; application steps</p>
+          </div>
+        </div>
+        <nav aria-label="Main navigation">
+          <a href="#checklists">Checklists</a>
+          <a href="#assistant">Assistant</a>
+          <a href="#reuse">Reuse this network</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <span class="pill">Independent Agentic Site · Read-Only Public Data</span>
+        <h2>Know exactly what paperwork to carry before you apply.</h2>
+        <p>
+          Paperwork Desk publishes verified document lists, official application portals, and
+          step-by-step filing guidance for Indian government welfare schemes. We never ask for
+          personal details — other agent sites can call this network safely to fetch public
+          checklists inside the visitor's own browser.
+        </p>
+      </section>
+
+      <section id="checklists" class="card" aria-labelledby="checklists-heading">
+        <h2 id="checklists-heading">Document checklists</h2>
+        <p class="muted">Information only. Confirm on the official site before applying.</p>
+        <div class="browser-grid">
+          <div>
+            <label for="search-input" class="search-label">Filter schemes</label>
+            <input id="search-input" type="search" placeholder="e.g. PM-KISAN, health, pension..." />
+            <div id="scheme-list" class="scheme-list" role="region" aria-label="Schemes list"></div>
+          </div>
+          <div id="scheme-detail" aria-live="polite">
+            <p class="muted">Loading scheme checklists…</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="assistant" class="card assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Paperwork Desk</h2>
+        <p>
+          Ask which documents and official steps are needed for any supported scheme. No personal
+          details are requested or stored.
+        </p>
+        <p class="assistant-note">
+          Your messages and the public checklist data read by the assistant go to the LLM provider
+          you choose in the settings below.
+        </p>
+        <p id="assistant-status" role="status">
+          Connecting the assistant… If this message stays, the assistant could not load. You can
+          still browse all document checklists above.
+        </p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="reuse" class="card" aria-labelledby="reuse-heading">
+        <h2 id="reuse-heading">Use this network from your site</h2>
+        <p>
+          Paperwork Desk shares read-only <code>get_state</code> and
+          <code>get_requirements</code> actions via its action bridge with
+          <code>callerOrigins: ["*"]</code>. Any conforming agentic site can call it as a partner.
+        </p>
+        <p>
+          <strong>Network URL:</strong> <code id="network-url-display">./paperwork_desk</code><br />
+          <strong>Manifest URL:</strong> <code id="manifest-url-display">./agent-manifest.json</code>
+        </p>
+        <pre id="reuse-snippet" class="code-block"></pre>
+        <button id="copy-snippet-btn" type="button" class="btn">Copy snippet</button>
+      </section>
+    </main>
+
+    <footer class="container site-footer">
+      <p>
+        Paperwork Desk is an independent static site built for the Open Agentic Web Challenge.
+        Information only. Confirm on the official site before applying.
+      </p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./site.js"></script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "brand": "Scheme Saathi Assistant",
+  "networks": [
+    {
+      "name": "scheme_saathi",
+      "front_man": "saathi_front",
+      "hocon": "./scheme_saathi.network.json",
+      "description": "Find the Indian government schemes you qualify for locally in your browser, and ask Paperwork Desk what documents to carry without sharing your personal details.",
+      "tags": [
+        "agentified-website",
+        "public-service",
+        "india"
+      ],
+      "sample_queries": [
+        "Which schemes match my profile right now, and why?",
+        "I am a 35-year-old female farmer in Tamil Nadu. Update my profile and screen schemes.",
+        "Which documents do I need to apply for PM-KISAN?",
+        "Can you submit my PM-KISAN application for me right now?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the partner site listed in allowed_peers (Paperwork Desk) only after the visitor agrees on the consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "scheme_saathi",
+    "front_man": "saathi_front",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "scheme_saathi",
+        "front_man": "saathi_front",
+        "aliases": [
+          "scheme_saathi",
+          "saathi_front"
+        ],
+        "url": "scheme_saathi"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_state",
+      "set_profile",
+      "screen_schemes",
+      "get_scheme",
+      "shortlist_scheme",
+      "unshortlist_scheme",
+      "export_checklist"
+    ]
+  }
+}

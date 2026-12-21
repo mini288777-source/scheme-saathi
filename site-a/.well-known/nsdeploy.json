@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "scheme_saathi",
+      "front_man": "saathi_front",
+      "aliases": [
+        "scheme_saathi",
+        "saathi_front"
+      ],
+      "url": "scheme_saathi"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

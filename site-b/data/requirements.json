@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "last_verified": "2026-12-21",
+  "disclaimer": "Information only. Confirm on the official site before applying.",
+  "schemes": [
+    {
+      "id": "pm-kisan",
+      "name": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+      "ministry": "Ministry of Agriculture & Farmers Welfare",
+      "source_url": "https://pmkisan.gov.in",
+      "where_to_apply": "https://pmkisan.gov.in",
+      "last_verified": "2026-12-21",
+      "needs_human_check": true,
+      "documents": [
+        { "name": "Aadhaar Card", "note": "Mandatory for identity authentication and e-KYC via UIDAI." },
+        { "name": "Landholding papers / records", "note": "Khatauni, land passbook, or Record of Rights (RoR) showing cultivable land ownership." },
+        { "name": "Bank account details", "note": "Passbook or account number and IFSC code for a DBT-enabled account." },
+        { "name": "Aadhaar-linked mobile number", "note": "Needed for OTP-based e-KYC and status alerts." }
+      ],
+      "steps": [
+        "Open https://pmkisan.gov.in and go to Farmers Corner -> New Farmer Registration.",
+        "Select Rural or Urban Farmer Registration, enter your Aadhaar number, mobile number, state, and captcha.",
+        "Verify via OTP, fill personal, bank, and landholding (survey/khata) details, and upload land documents.",
+        "Alternatively, register through your nearest Common Service Centre (CSC) or local agriculture office.",
+        "Complete mandatory e-KYC (OTP on portal, mobile app, or biometric at CSC) and track status under Know Your Status."
+      ]
+    },
+    {
+      "id": "pm-jay",
+      "name": "Ayushman Bharat PM-JAY",
+      "ministry": "Ministry of Health & Family Welfare (National Health Authority)",
+      "source_url": "https://pmjay.gov.in",
+      "where_to_apply": "https://beneficiary.nha.gov.in",
+      "last_verified": "2026-12-21",
+      "needs_human_check": true,
+      "documents": [
+        { "name": "Aadhaar Card", "note": "Required for identity verification and e-KYC." },
+        { "name": "Identity and address proof", "note": "Voter ID, Ration Card, PAN card, or other government-issued ID." },
+        { "name": "Family composition document", "note": "Ration Card or Family ID showing linked family members." },
+        { "name": "Active mobile number", "note": "Linked with Aadhaar for OTP login and verification." }
+      ],
+      "steps": [
+        "Visit https://beneficiary.nha.gov.in (or open the official Ayushman App).",
+        "Log in using your mobile number and OTP verification.",
+        "Search your name using Household (HHD) number, Ration Card, mobile number, or state/district details.",
+        "If eligible, complete Aadhaar-based e-KYC (OTP, face auth, or biometric).",
+        "Once approved, download your digital Ayushman Card."
+      ]
+    },
+    {
+      "id": "pmuy",
+      "name": "PM Ujjwala Yojana 2.0",
+      "ministry": "Ministry of Petroleum & Natural Gas",
+      "source_url": "https://www.pmuy.gov.in",
+      "where_to_apply": "https://www.pmuy.gov.in",
+      "last_verified": "2026-12-21",
+      "needs_human_check": true,
+      "documents": [
+        { "name": "Ujjwala KYC application form", "note": "Filled and signed (downloadable in regional languages from pmuy.gov.in)." },
+        { "name": "Applicant Aadhaar Card", "note": "Proof of identity (POI)." },
+        { "name": "Address proof (if different from Aadhaar)", "note": "Migrants may submit self-declaration Annexure-I instead." },
+        { "name": "Ration Card or family composition document", "note": "State-issued document listing family members." },
+        { "name": "Aadhaar copies of all adult family members", "note": "All adult members listed on the family document." },
+        { "name": "Bank account proof", "note": "Passbook copy or cancelled cheque with account holder name, number, and IFSC." },
+        { "name": "Deprivation / family declaration", "note": "Signed declaration in the prescribed scheme format." }
+      ],
+      "steps": [
+        "Visit https://www.pmuy.gov.in and select Apply for New PMUY Connection.",
+        "Choose your preferred Oil Marketing Company: Indane (IOCL), Bharatgas (BPCL), or HP Gas (HPCL).",
+        "Fill out the online KYC form with personal, household, and bank details, and upload required documents.",
+        "Alternatively, submit the printed KYC form and self-attested copies at your nearest LPG distributor.",
+        "Wait for OMC distributor verification and connection sanction."
+      ]
+    },
+    {
+      "id": "apy",
+      "name": "Atal Pension Yojana",
+      "ministry": "Ministry of Finance (DFS / PFRDA)",
+      "source_url": "https://jansuraksha.gov.in",
+      "where_to_apply": "https://jansuraksha.gov.in",
+      "last_verified": "2026-12-21",
+      "needs_human_check": true,
+      "documents": [
+        { "name": "APY Registration Form", "note": "Duly filled and signed (available via bank branch, post office, or jansuraksha.gov.in)." },
+        { "name": "Aadhaar Card", "note": "For subscriber, spouse, and nominee identity details." },
+        { "name": "Savings bank or post office account details", "note": "Passbook/account linked for auto-debit contributions." },
+        { "name": "Active mobile number", "note": "For alerts and enrollment confirmations." }
+      ],
+      "steps": [
+        "Visit your bank branch or post office where you hold a savings account (or apply through net/mobile banking if supported).",
+        "Fill out the APY Registration Form and choose your desired monthly pension tier (₹1,000 to ₹5,000).",
+        "Provide Aadhaar, spouse, and nominee details.",
+        "Sign the auto-debit mandate for monthly, quarterly, or half-yearly contributions.",
+        "Keep the acknowledgment receipt / PRAN confirmation."
+      ]
+    },
+    {
+      "id": "pmmy",
+      "name": "Pradhan Mantri Mudra Yojana",
+      "ministry": "Ministry of Finance (Department of Financial Services)",
+      "source_url": "https://www.financialservices.gov.in",
+      "where_to_apply": "https://www.jansamarth.in",
+      "last_verified": "2026-12-21",
+      "needs_human_check": true,
+      "documents": [
+        { "name": "Mudra loan application form with photos", "note": "Select tier: Shishu, Kishor, or Tarun." },
+        { "name": "Identity proof", "note": "Aadhaar Card, PAN Card, Voter ID, Driving Licence, or Passport." },
+        { "name": "Address proof", "note": "Utility bill, Aadhaar, Voter ID, or Passport." },
+        { "name": "Business proof (if applicable)", "note": "Registration certificate, trade licence, MSME/SSI registration, or partnership deed." },
+        { "name": "Bank statements (6–12 months)", "note": "Recent business/personal bank account statements." },
+        { "name": "ITR / balance sheet (if required)", "note": "Often requested by lenders for Kishor and Tarun loans." },
+        { "name": "Caste certificate (if applicable)", "note": "If applying under SC/ST/OBC preferential categories." }
+      ],
+      "steps": [
+        "Prepare a clear business plan for your non-farm income-generating activity and choose your loan tier.",
+        "Apply digitally via https://www.jansamarth.in to check lender offers, or visit a participating bank, RRB, small finance bank, MFI, or NBFC.",
+        "Submit the Mudra application form with identity, address, business, and financial documents.",
+        "Complete lender verification and review the sanctioned terms."
+      ]
+    },
+    {
+      "id": "pmjdy",
+      "name": "Pradhan Mantri Jan Dhan Yojana",
+      "ministry": "Ministry of Finance (Department of Financial Services)",
+      "source_url": "https://pmjdy.gov.in",
+      "where_to_apply": "https://pmjdy.gov.in",
+      "last_verified": "2026-12-21",
+      "needs_human_check": false,
+      "documents": [
+        { "name": "Aadhaar Card (sufficient alone)", "note": "No other ID document is required if you have Aadhaar (self-certify if current address differs)." },
+        { "name": "Alternative OVD (if no Aadhaar)", "note": "Any one of: Voter ID, Driving Licence, PAN Card, Passport, or NREGA Job Card." },
+        { "name": "Passport-size photographs", "note": "Required for account opening (and for Small Account if no OVD is available)." }
+      ],
+      "steps": [
+        "Download the PMJDY Account Opening Form (English or Hindi) from https://pmjdy.gov.in or collect one at a bank branch / Bank Mitra outlet.",
+        "Fill out personal and nominee details and attach self-attested Aadhaar or OVD copy and photograph.",
+        "If you have no OVD, ask the bank official about opening a Small Account (Chota Khata).",
+        "Submit at the nearest participating bank branch or Business Correspondent (Bank Mitra)."
+      ]
+    },
+    {
+      "id": "ssy",
+      "name": "Sukanya Samriddhi Yojana",
+      "ministry": "Ministry of Finance (National Savings Institute)",
+      "source_url": "https://www.nsiindia.gov.in",
+      "where_to_apply": "https://www.nsiindia.gov.in",
+      "last_verified": "2026-12-21",
+      "needs_human_check": true,
+      "documents": [
+        { "name": "Sukanya Samriddhi Account Opening Form (Form-1)", "note": "Available at Post Offices, authorized banks, or nsiindia.gov.in." },
+        { "name": "Birth certificate of the girl child", "note": "Issued by a municipal authority or authorized registry." },
+        { "name": "Parent/guardian identity proof", "note": "Aadhaar Card, PAN Card, Voter ID, or Passport." },
+        { "name": "Parent/guardian address proof", "note": "Official proof matching current residential address." },
+        { "name": "Initial deposit (₹250 minimum)", "note": "Annual deposits up to ₹1.5 lakh in multiples of ₹50." }
+      ],
+      "steps": [
+        "Obtain Form-1 from a designated Post Office, authorized commercial bank, or https://www.nsiindia.gov.in.",
+        "Fill out the girl child's details and parent/guardian details.",
+        "Attach the girl child's birth certificate and parent/guardian ID and address proofs.",
+        "Submit offline at the Post Office or authorized bank branch with at least ₹250 initial deposit."
+      ]
+    },
+    {
+      "id": "pmay-g",
+      "name": "Pradhan Mantri Awas Yojana – Gramin",
+      "ministry": "Ministry of Rural Development",
+      "source_url": "https://pmayg.nic.in",
+      "where_to_apply": "https://pmayg.nic.in",
+      "last_verified": "2026-12-21",
+      "needs_human_check": true,
+      "documents": [
+        { "name": "Aadhaar Card and consent", "note": "Head of household and family members' Aadhaar with consent/biometric auth." },
+        { "name": "Bank or Post Office passbook", "note": "Account must be Aadhaar-seeded to receive DBT installments." },
+        { "name": "MGNREGA Job Card number", "note": "If registered under MGNREGA." },
+        { "name": "Swachh Bharat Mission (SBM) number", "note": "Where applicable for toilet construction convergence." },
+        { "name": "Active mobile number", "note": "For OTPs and registration updates." },
+        { "name": "Land/site ownership document", "note": "If constructing on own private land." }
+      ],
+      "steps": [
+        "PMAY-G uses housing surveys (SECC / Awaas+) rather than a standalone open application form.",
+        "Participate in an active local housing survey via the Gram Panchayat / enumerator or the official Awaas+ mobile app when open in your state.",
+        "Wait for Gram Sabha verification of the prospective beneficiary list.",
+        "Track status on https://pmayg.nic.in under Stakeholders -> Permanent Wait List (PWL) / Beneficiary Search."
+      ]
+    }
+  ]
+}

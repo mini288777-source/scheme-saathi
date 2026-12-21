@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scheme Saathi — Local Eligibility Screening &amp; Open Agentic Web</title>
+    <link rel="agent-manifest" href="./agent-manifest.json" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./assistant.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">SS</span>
+          <div>
+            <h1 class="brand-title">Scheme Saathi</h1>
+            <p class="brand-sub">Private, browser-local welfare scheme screening</p>
+          </div>
+        </div>
+        <nav aria-label="Primary navigation">
+          <a href="#profile">Profile</a>
+          <a href="#results">Schemes</a>
+          <a href="#assistant">Assistant</a>
+          <a href="#activity">Activity</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <span class="pill">Open Agentic Web · Stays in your browser</span>
+        <h2>Find government schemes you qualify for without handing over your personal details.</h2>
+        <p>
+          Your profile is checked locally using transparent, deterministic JavaScript rules. When
+          you want the required documents, Scheme Saathi asks the independent
+          <a id="paperwork-desk-link" href="http://localhost:8081/" target="_blank" rel="noopener noreferrer">Paperwork Desk</a>
+          site only a short, non-personal question — after you approve on the consent card.
+        </p>
+        <div class="hero-actions">
+          <a href="#profile" class="btn">Start screening</a>
+          <a href="#assistant" class="btn btn-outline">Open assistant</a>
+        </div>
+      </section>
+
+      <section id="profile" class="card" aria-labelledby="profile-heading">
+        <h2 id="profile-heading">1. Your local profile</h2>
+        <p class="muted small">
+          <strong>Privacy promise:</strong> These fields stay in this browser tab. They are never
+          sent to a Scheme Saathi server or to Paperwork Desk. If you use the AI assistant below,
+          messages and page data it reads go to the LLM provider you configure in settings.
+        </p>
+        <div id="profile-error" class="error-msg" role="alert" hidden></div>
+        <form id="profile-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="profile-age">Age (years)</label>
+              <input id="profile-age" name="age" type="number" min="0" max="120" placeholder="e.g. 35" />
+            </div>
+            <div class="field">
+              <label for="profile-state">State / UT</label>
+              <input id="profile-state" name="state" type="text" maxlength="60" placeholder="e.g. Tamil Nadu" />
+            </div>
+            <div class="field">
+              <label for="profile-occupation">Occupation</label>
+              <select id="profile-occupation" name="occupation">
+                <option value="">Select occupation…</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="profile-income">Annual household income</label>
+              <select id="profile-income" name="income_band">
+                <option value="">Select income band…</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="profile-category">Category</label>
+              <select id="profile-category" name="category">
+                <option value="">Select category…</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="profile-gender">Gender</label>
+              <select id="profile-gender" name="gender">
+                <option value="">Select gender…</option>
+              </select>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button type="submit" class="btn">Find schemes</button>
+            <button type="button" id="profile-clear-btn" class="btn btn-outline">Clear profile</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="results" class="card" aria-labelledby="results-heading">
+        <h2 id="results-heading">2. Screening results</h2>
+        <div class="results-bar">
+          <span id="results-summary" aria-live="polite">Loading verified schemes…</span>
+          <span>Shortlisted: <strong id="shortlist-count">0</strong></span>
+        </div>
+        <p class="muted small">Information only. Confirm on the official site before applying.</p>
+        <div id="results-grid" class="results-grid"></div>
+      </section>
+
+      <section id="checklist" class="card" aria-labelledby="checklist-heading">
+        <h2 id="checklist-heading">3. Local checklist export</h2>
+        <p class="muted small">
+          Generated completely locally in your browser from your shortlist and any document notes
+          you paste back from Paperwork Desk.
+        </p>
+        <label for="checklist-notes" class="small"><strong>Optional notes / documents</strong></label>
+        <textarea id="checklist-notes" rows="3" maxlength="2000" placeholder="Paste any document notes you want included in your download…"></textarea>
+        <div class="hero-actions" style="margin-top: 0.75rem;">
+          <button type="button" id="export-checklist-btn" class="btn">Download checklist (.txt)</button>
+        </div>
+        <pre id="checklist-preview" class="checklist-preview">Shortlist one or more schemes above to preview your personal checklist.</pre>
+      </section>
+
+      <section id="assistant" class="card assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">4. Ask Scheme Saathi</h2>
+        <p>
+          Open <strong>⚙ AI model settings</strong> to enter your own key (or connect Otari). Ask
+          in English, Hindi, Tamil, or Telugu — try a sample prompt below:
+        </p>
+        <div class="lang-row" aria-label="Sample multilingual queries">
+          <button type="button" class="sample-lang-btn" data-query="Which documents do I need to apply for PM-KISAN?">English: PM-KISAN docs</button>
+          <button type="button" class="sample-lang-btn" data-query="PM-KISAN के लिए कौन से दस्तावेज़ चाहिए?">हिन्दी: PM-KISAN दस्तावेज़</button>
+          <button type="button" class="sample-lang-btn" data-query="PM-KISAN திட்டத்திற்கு என்ன ஆவணங்கள் தேவை?">தமிழ்: PM-KISAN ஆவணங்கள்</button>
+          <button type="button" class="sample-lang-btn" data-query="PM-KISAN దరఖాస్తు కోసం ఏ పత్రాలు అవసరం?">తెలుగు: PM-KISAN పత్రాలు</button>
+        </div>
+        <p class="assistant-note">
+          Your messages and the page data read by the assistant go to the LLM provider you choose
+          in the settings below. External partner calls always ask for your consent first.
+        </p>
+        <p id="assistant-status" role="status">
+          Connecting the assistant… If this message stays, the assistant could not load. You can
+          still use the profile form, screening results, and checklist export above.
+        </p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="activity" class="card" aria-labelledby="activity-heading">
+        <div class="header-inner">
+          <h2 id="activity-heading" style="margin: 0;">5. Live network activity</h2>
+          <button type="button" id="activity-clear-btn" class="btn btn-outline">Clear log</button>
+        </div>
+        <p class="muted small">
+          Updated exclusively from real browser runtime events (<code>TraceBus</code> and consent
+          callbacks). No simulated steps.
+        </p>
+        <svg class="activity-svg" viewBox="0 0 760 150" role="img" aria-label="Agent network diagram connecting saathi_front, eligibility_specialist, and external Paperwork Desk">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b7a72"></path>
+            </marker>
+          </defs>
+          <path id="edge-front-specialist" class="graph-edge" d="M 220 75 L 285 75" marker-end="url(#arrow)"></path>
+          <path id="edge-front-partner" class="graph-edge" d="M 485 75 L 545 75" marker-end="url(#arrow)"></path>
+          <g id="node-saathi-front" class="graph-node">
+            <rect x="20" y="38" width="200" height="74" rx="10"></rect>
+            <text x="120" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#17211c">saathi_front</text>
+            <text x="120" y="90" text-anchor="middle" font-size="11" fill="#4b5d54">Site A · Front agent</text>
+          </g>
+          <g id="node-eligibility-specialist" class="graph-node">
+            <rect x="285" y="38" width="200" height="74" rx="10"></rect>
+            <text x="385" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#17211c">eligibility_specialist</text>
+            <text x="385" y="90" text-anchor="middle" font-size="11" fill="#4b5d54">Site A · Explains JS rules</text>
+          </g>
+          <g id="node-paperwork-desk" class="graph-node partner">
+            <rect x="545" y="38" width="195" height="74" rx="10"></rect>
+            <text x="642" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a5f">Paperwork Desk</text>
+            <text x="642" y="90" text-anchor="middle" font-size="11" fill="#4b5d54">Site B · External (consent)</text>
+          </g>
+        </svg>
+        <p id="activity-empty" class="muted small">
+          No runtime events yet. Send a message in the assistant above to watch real agent steps,
+          tool calls, and partner consent decisions appear here.
+        </p>
+        <ul id="activity-timeline" class="timeline" aria-live="polite"></ul>
+      </section>
+
+      <section id="privacy" class="card" aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading">6. Privacy &amp; trust boundaries</h2>
+        <div class="two-col">
+          <div class="trust-box">
+            <h3>Stays in your browser</h3>
+            <p class="small">
+              Your profile (age, state, occupation, income band, category, gender), shortlist,
+              screening results, and downloaded checklist stay strictly in this browser tab. There
+              is no backend database.
+            </p>
+          </div>
+          <div class="trust-box">
+            <h3>Goes to your LLM provider</h3>
+            <p class="small">
+              Your chat messages and the page data read by the assistant are sent directly to the
+              LLM provider you choose in ⚙ AI model settings, along with your own API key.
+            </p>
+          </div>
+          <div class="trust-box">
+            <h3>Goes to Paperwork Desk (Site B)</h3>
+            <p class="small">
+              Only a short, non-personal question naming the scheme (under 140 characters, e.g.
+              <em>"Which documents are needed for PM-KISAN?"</em>), shown on the consent card
+              before any contact. Site B's agents then run <strong>inside this browser</strong>
+              on your own router/key. Site B never receives your profile or your API key.
+            </p>
+          </div>
+          <div class="trust-box">
+            <h3>Key handling &amp; limits</h3>
+            <p class="small">
+              No API key is embedded in this site. On <code>localhost</code> /
+              <code>127.0.0.1</code> only, the runtime mirrors saved setups in a local cookie so
+              settings follow ports — always use different host names for Site A and Site B
+              locally, and click <strong>Delete setup</strong> after testing.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="card" aria-labelledby="about-heading">
+        <h2 id="about-heading">7. About this Open Agentic Web site</h2>
+        <p class="small">
+          <strong>Network URL:</strong> <code>./scheme_saathi</code> ·
+          <strong>Manifest URL:</strong> <code>./agent-manifest.json</code> ·
+          <strong>Partner network:</strong> <code>http://localhost:8081/paperwork_desk</code> (dev)
+        </p>
+        <p class="small">
+          Paperwork Desk is an independently hosted read-only agent network that any conforming
+          Open Agentic Web site can reuse. Information only. Confirm on the official site before
+          applying.
+        </p>
+      </section>
+    </main>
+
+    <footer class="container site-footer">
+      <p>
+        Scheme Saathi — built for the Open Agentic Web Challenge. Static files only; no backend, no
+        database, no secrets. Information only. Confirm on the official site before applying.
+      </p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./site.js"></script>
+  </body>
+</html>
