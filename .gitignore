@@ -8,3 +8,4 @@ Thumbs.db
 *secret*
 credentials.json
 node_modules/
+.local-servers.json
