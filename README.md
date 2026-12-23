@@ -61,9 +61,9 @@ sequenceDiagram
 
 See [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md), [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md), [docs/PRIVACY.md](docs/PRIVACY.md), [docs/RISK_REGISTER.md](docs/RISK_REGISTER.md), and [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
-- Your profile, shortlist, and exported checklist stay in your browser tab.
-- Your chat messages and page data read by the assistant go directly to the LLM provider you choose in **⚙ AI model settings**.
-- Paperwork Desk receives **only** the short, non-personal scheme question shown on the consent card — never your profile or API key.
+- Your profile and eligibility screening run in this browser.
+- Your messages and the page data the assistant reads are sent to the AI provider you chose, using your own key.
+- A request to Paperwork Desk contains only the scheme name — never your profile or API key. Nothing is submitted to any government portal.
 
 ## Quick start
 

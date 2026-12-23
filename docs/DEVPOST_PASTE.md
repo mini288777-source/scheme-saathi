@@ -16,7 +16,7 @@
 **The problem:** Indian citizens (farmers, women entrepreneurs, students, senior citizens) and CSC/NGO volunteers miss welfare benefits because eligibility rules and document lists are scattered across many portals, and screening tools ask for personal data.
 
 **Why two independent agentic sites:**
-- **Scheme Saathi (Site A)** runs pure, deterministic JavaScript eligibility rules locally inside the visitor's browser tab. Your profile never leaves your tab to any Scheme Saathi server or partner site.
+- **Scheme Saathi (Site A)** runs pure, deterministic JavaScript eligibility rules in this browser. Your messages and the page data the assistant reads are sent to the AI provider you chose, using your own key. A request to Paperwork Desk contains only the scheme name. Nothing is submitted to any government portal.
 - **Paperwork Desk (Site B)** is a separately hosted, read-only agent site publishing verified document lists and official application steps. It exposes public read actions (`get_state`, `get_requirements`) via its action bridge with `callerOrigins: ["*"]` so any other Open Agentic Web site can reuse it.
 
 **How a cross-site call works:**

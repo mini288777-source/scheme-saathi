@@ -39,7 +39,7 @@
 
     <main id="main-content" class="container">
       <section class="hero">
-        <span class="pill">Open Agentic Web · Stays in your browser</span>
+        <span class="pill">Open Agentic Web · Screening runs in your browser</span>
         <h2>Find government schemes you qualify for without handing over your personal details.</h2>
         <p>
           Your profile is checked locally using transparent, deterministic JavaScript rules. When
@@ -56,9 +56,10 @@
       <section id="profile" class="card" aria-labelledby="profile-heading">
         <h2 id="profile-heading">1. Your local profile</h2>
         <p class="muted small">
-          <strong>Privacy promise:</strong> These fields stay in this browser tab. They are never
-          sent to a Scheme Saathi server or to Paperwork Desk. If you use the AI assistant below,
-          messages and page data it reads go to the LLM provider you configure in settings.
+          <strong>Privacy notice:</strong> Your profile and eligibility screening run in this
+          browser. Your messages and the page data the assistant reads are sent to the AI provider
+          you chose, using your own key. A request to Paperwork Desk contains only the scheme
+          name. Nothing is submitted to any government portal.
         </p>
         <div id="profile-error" class="error-msg" role="alert" hidden></div>
         <form id="profile-form" novalidate>
@@ -201,18 +202,20 @@
         <h2 id="privacy-heading">6. Privacy &amp; trust boundaries</h2>
         <div class="two-col">
           <div class="trust-box">
-            <h3>Stays in your browser</h3>
+            <h3>Runs in this browser</h3>
             <p class="small">
               Your profile (age, state, occupation, income band, category, gender), shortlist,
-              screening results, and downloaded checklist stay strictly in this browser tab. There
-              is no backend database.
+              screening results, and downloaded checklist are processed locally in this browser
+              tab. There is no Scheme Saathi backend or database, and nothing is submitted to any
+              government portal.
             </p>
           </div>
           <div class="trust-box">
-            <h3>Goes to your LLM provider</h3>
+            <h3>Sent to your AI provider</h3>
             <p class="small">
-              Your chat messages and the page data read by the assistant are sent directly to the
-              LLM provider you choose in ⚙ AI model settings, along with your own API key.
+              When you use the assistant, your chat messages and the page data the assistant reads
+              are sent directly to the AI provider you chose in ⚙ AI model settings, using your
+              own API key.
             </p>
           </div>
           <div class="trust-box">
