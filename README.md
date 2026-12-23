@@ -21,13 +21,13 @@
   3. After you approve, Paperwork Desk's network JSON is fetched and runs **inside your browser** on **your** LLM router and key.
   4. The **Live network activity** panel mirrors real runtime events from `TraceBus` and consent callbacks.
 
-## Live URLs (fill in after Phase 6 deployment)
+## Live URLs
 
-- Site A (Scheme Saathi): `https://<site-a-host>/`
-- Site A manifest / network: `https://<site-a-host>/agent-manifest.json` · `https://<site-a-host>/scheme_saathi`
-- Site B (Paperwork Desk): `https://<site-b-host>/`
-- Site B manifest / network: `https://<site-b-host>/agent-manifest.json` · `https://<site-b-host>/paperwork_desk`
-- GitHub Repository: https://github.com/mini288777-source/scheme-saathi
+- **Site A (Scheme Saathi):** https://scheme-saathi.scheme-saathi.workers.dev/
+- **Site A manifest / network:** https://scheme-saathi.scheme-saathi.workers.dev/agent-manifest.json · https://scheme-saathi.scheme-saathi.workers.dev/scheme_saathi
+- **Site B (Paperwork Desk):** https://scheme-saathi-desk.scheme-saathi.workers.dev/
+- **Site B manifest / network:** https://scheme-saathi-desk.scheme-saathi.workers.dev/agent-manifest.json · https://scheme-saathi-desk.scheme-saathi.workers.dev/paperwork_desk
+- **GitHub Repository:** https://github.com/mini288777-source/scheme-saathi
 
 ## Privacy & security model
 

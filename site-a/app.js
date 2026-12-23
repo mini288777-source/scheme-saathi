@@ -64,7 +64,7 @@ export class SaathiApp {
           maybe: 0,
           not_eligible: 0,
         },
-        paperwork_desk_url: partnerAnchor?.href || "http://localhost:8081/",
+        paperwork_desk_url: partnerAnchor?.href || "https://scheme-saathi-desk.scheme-saathi.workers.dev/",
       };
     },
 

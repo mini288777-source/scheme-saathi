@@ -6,8 +6,8 @@
 
 - **Project Name:** Scheme Saathi (with independent partner site Paperwork Desk)
 - **Tagline:** Find the Indian government schemes you qualify for, and exactly what paperwork to carry, without handing your personal details to anyone.
-- **Site A Live URL (Scheme Saathi):** `TODO: https://<site-a-host>/`
-- **Site B Live URL (Paperwork Desk):** `TODO: https://<site-b-host>/`
+- **Site A Live URL (Scheme Saathi):** https://scheme-saathi.scheme-saathi.workers.dev/
+- **Site B Live URL (Paperwork Desk):** https://scheme-saathi-desk.scheme-saathi.workers.dev/
 - **GitHub Repository URL:** https://github.com/mini288777-source/scheme-saathi
 - **YouTube Demo Video URL (< 2 min, own voice):** `TODO: https://youtu.be/<video-id>`
 - **Otari Account Email & Feedback (only if Mozilla Otari was used):** `TODO: <email> + 1–2 sentences on a real problem faced and how it could improve`
@@ -27,7 +27,7 @@ When a visitor asks for required documents, Site A asks to contact Paperwork Des
 - 8 Indian central government schemes checked against official `.gov.in` / `.nic.in` portals (`docs/DATA_REVIEW.md`).
 - Deterministic JS screening engine with unit tests (`site-a/tests/`), privacy/instruction checks, and accessibility/state checks.
 - Live SVG network activity panel wired strictly to real browser runtime `TraceBus` events and consent callbacks.
-- Real cross-origin `check_partner.mjs` and Chrome `check_site.mjs` checks passing locally on two distinct host names (`127.0.0.1:8080` and `localhost:8081`).
+- Real cross-origin `check_partner.mjs` and Chrome `check_site.mjs` checks passing on live HTTPS URLs (`https://scheme-saathi.scheme-saathi.workers.dev/` and `https://scheme-saathi-desk.scheme-saathi.workers.dev/`).
 
 **Impact & reusable tools:**
 - Any agentic website can call `paperwork_desk` as a read-only peer network.

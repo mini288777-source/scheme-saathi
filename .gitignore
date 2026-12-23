@@ -9,3 +9,9 @@ Thumbs.db
 credentials.json
 node_modules/
 .local-servers.json
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example

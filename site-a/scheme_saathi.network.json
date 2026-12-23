@@ -16,7 +16,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8081/paperwork_desk": "Paperwork Desk"
+    "https://scheme-saathi-desk.scheme-saathi.workers.dev/paperwork_desk": "Paperwork Desk"
   },
   "commondefs": {
     "replacement_strings": {
@@ -54,7 +54,7 @@
         "website_unshortlist_scheme",
         "website_export_checklist",
         "eligibility_specialist",
-        "http://localhost:8081/paperwork_desk"
+        "https://scheme-saathi-desk.scheme-saathi.workers.dev/paperwork_desk"
       ]
     },
     {
