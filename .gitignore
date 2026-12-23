@@ -3,4 +3,8 @@ Thumbs.db
 *.log
 .env
 .env.*
+*.key
+*.pem
+*secret*
+credentials.json
 node_modules/
