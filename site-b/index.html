@@ -3,7 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Public, read-only document checklists and official application steps for Indian government welfare schemes. Reusable Open Agentic Web peer network." />
+    <meta property="og:title" content="Paperwork Desk — Scheme Document Checklists" />
+    <meta property="og:description" content="Look up required documents and official application portals for Indian government welfare schemes with zero personal data collection." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://scheme-saathi-desk.scheme-saathi.workers.dev/" />
+    <meta name="twitter:card" content="summary" />
     <title>Paperwork Desk — Documents &amp; Official Steps for Indian Schemes</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="agent-manifest" href="./agent-manifest.json" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./assistant.css" />
@@ -45,7 +52,7 @@
         <div class="browser-grid">
           <div>
             <label for="search-input" class="search-label">Filter schemes</label>
-            <input id="search-input" type="search" placeholder="e.g. PM-KISAN, health, pension..." />
+            <input id="search-input" type="search" maxlength="80" placeholder="e.g. PM-KISAN, health, pension..." />
             <div id="scheme-list" class="scheme-list" role="region" aria-label="Schemes list"></div>
           </div>
           <div id="scheme-detail" aria-live="polite">

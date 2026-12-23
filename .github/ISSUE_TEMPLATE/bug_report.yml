@@ -1,0 +1,20 @@
+name: Bug report
+description: Report a bug on Scheme Saathi or Paperwork Desk
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Site URL
+      placeholder: https://scheme-saathi.scheme-saathi.workers.dev/
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Never paste API keys, tokens, or personal data.

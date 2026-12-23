@@ -1,90 +1,137 @@
 # Scheme Saathi & Paperwork Desk
 
-**Open Agentic Web Challenge** — Find the Indian government welfare schemes you qualify for, and exactly what paperwork to carry, without handing your personal details to anyone.
+**Find the Indian government schemes you qualify for, and exactly what paperwork to carry, without handing your personal details to anyone.**
+
+[![CI](https://github.com/mini288777-source/scheme-saathi/actions/workflows/ci.yml/badge.svg)](https://github.com/mini288777-source/scheme-saathi/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-14532d.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/Node-22%2B-339933.svg)](https://nodejs.org/)
+[![Site A](https://img.shields.io/badge/Live-Scheme%20Saathi-14532d.svg)](https://scheme-saathi.scheme-saathi.workers.dev/)
+[![Site B](https://img.shields.io/badge/Live-Paperwork%20Desk-1e3a5f.svg)](https://scheme-saathi-desk.scheme-saathi.workers.dev/)
 
 > **Information only.** Confirm all eligibility rules, documents, and deadlines on the official `.gov.in` / `.nic.in` portal before applying.
 
-## How the two independent sites work together
+## Screenshots
 
-- **Site A — Scheme Saathi (`site-a/`, network: `scheme_saathi`)**
-  - Screens 8 Indian central government schemes locally using **pure deterministic JavaScript rules** (`site-a/screening.js`).
-  - Your profile (age, state, occupation, income band, category, gender), shortlist, and downloaded checklist stay strictly in your browser tab.
-  - Agents: `saathi_front` → `eligibility_specialist` (explains rules; never overrides JS decisions).
-  - Site actions: `get_state`, `set_profile`, `screen_schemes`, `get_scheme`, `shortlist_scheme`, `unshortlist_scheme`, `export_checklist`. **Zero irreversible actions.**
-- **Site B — Paperwork Desk (`site-b/`, network: `paperwork_desk`)**
-  - Independently hosted, read-only agent site publishing verified document lists, official application URLs, and step-by-step guidance.
-  - Agents: `desk_front` → `document_specialist`.
-  - Shares read-only `get_state` and `get_requirements` via `bridge/bridge-actions.js` with `callerOrigins: ["*"]` so **any** conforming agentic site can reuse it.
-- **Cross-site call flow (consent + key isolation):**
-  1. When you ask for required documents, `saathi_front` asks to call `paperwork_desk`.
-  2. A **consent card** shows Paperwork Desk's host and the exact request text (under 140 characters, scheme name only — no age, income, state, name, phone, email, or Aadhaar).
-  3. After you approve, Paperwork Desk's network JSON is fetched and runs **inside your browser** on **your** LLM router and key.
-  4. The **Live network activity** panel mirrors real runtime events from `TraceBus` and consent callbacks.
+- `TODO:` Add 2 hero screenshots from `docs/screenshots/` once captured.
+
+## Why
+
+Eligibility rules and document checklists for Indian welfare schemes are scattered across dozens of portals, and many screening tools ask citizens for sensitive personal information. **Scheme Saathi** keeps screening strictly inside your browser tab and calls an independent read-only partner (**Paperwork Desk**) only for non-personal document checklists — after your explicit consent.
 
 ## Live URLs
 
-- **Site A (Scheme Saathi):** https://scheme-saathi.scheme-saathi.workers.dev/
-- **Site A manifest / network:** https://scheme-saathi.scheme-saathi.workers.dev/agent-manifest.json · https://scheme-saathi.scheme-saathi.workers.dev/scheme_saathi
-- **Site B (Paperwork Desk):** https://scheme-saathi-desk.scheme-saathi.workers.dev/
-- **Site B manifest / network:** https://scheme-saathi-desk.scheme-saathi.workers.dev/agent-manifest.json · https://scheme-saathi-desk.scheme-saathi.workers.dev/paperwork_desk
-- **GitHub Repository:** https://github.com/mini288777-source/scheme-saathi
+- **Site A — Scheme Saathi:** https://scheme-saathi.scheme-saathi.workers.dev/
+  - Manifest: https://scheme-saathi.scheme-saathi.workers.dev/agent-manifest.json
+  - Network: https://scheme-saathi.scheme-saathi.workers.dev/scheme_saathi
+- **Site B — Paperwork Desk:** https://scheme-saathi-desk.scheme-saathi.workers.dev/
+  - Manifest: https://scheme-saathi-desk.scheme-saathi.workers.dev/agent-manifest.json
+  - Network: https://scheme-saathi-desk.scheme-saathi.workers.dev/paperwork_desk
 
-## Privacy & security model
+## How it works
 
-- **Local only:** profile, screening results, shortlist, and exported checklist.
-- **Sent to your LLM provider:** your chat messages and the page data read by the assistant (with your own BYOK API key).
-- **Sent to Paperwork Desk:** only the short, non-personal scheme question shown on the consent card. Paperwork Desk never receives your profile or your LLM key.
-- **No backend, no database, no embedded secrets.**
-- **Local testing note:** On `localhost` / `127.0.0.1`, the browser runtime mirrors saved setups in a cookie across ports. Always serve linked sites on **different host names** (`127.0.0.1` and `localhost`), use a low-limit key, and click **Delete setup** + close the tab afterwards.
+```mermaid
+sequenceDiagram
+  participant V as Visitor Browser
+  participant A as Scheme Saathi (saathi_front)
+  participant C as Consent Card
+  participant B as Paperwork Desk (paperwork_desk)
+  participant L as Visitor LLM Provider (BYOK)
 
-## Run locally (Windows PowerShell)
-
-```powershell
-$env:SKILL_DIR = "D:\oaw\agentic-web\skills\agentify-website"
-# Terminal 1 — Site B (host: localhost)
-node "$env:SKILL_DIR\scripts\serve_site.mjs" site-b --port 8081 --open-as localhost
-# Terminal 2 — Site A (host: 127.0.0.1)
-node "$env:SKILL_DIR\scripts\serve_site.mjs" site-a --port 8080 --open-as 127.0.0.1
+  V->>A: Fill local profile & ask "Which docs for PM-KISAN?"
+  A->>A: Run local deterministic screening.js
+  A->>C: Request permission (<140 chars, scheme name only)
+  V->>C: Click Allow
+  C->>B: Fetch public network JSON (no profile, no API key)
+  Note over V,B: Paperwork Desk runs INSIDE the visitor's browser
+  V->>L: Model call with visitor's own key
+  L-->>V: Grounded checklist answer
+  V-->>V: TraceBus updates Live Activity SVG
 ```
 
-Open `http://127.0.0.1:8080/` for Scheme Saathi and `http://localhost:8081/` for Paperwork Desk.
+## Features
 
-## Tests & verification
+- **Pure local eligibility screening** (`site-a/screening.js`) over 8 central government schemes with transparent deciding rules.
+- **Zero backend, zero database, zero npm dependencies, zero third-party scripts.**
+- **Reusable peer site (`paperwork_desk`)** sharing public read-only `get_state` and `get_requirements` actions (`callerOrigins: ["*"]`).
+- **Live network activity panel** wired strictly to real browser `TraceBus` spans and consent callbacks.
+- **Multilingual sample prompts:** English, Hindi (हिन्दी), Tamil (தமிழ்), Telugu (తెలుగు).
+- **Security hardened:** strict CSP & CORS headers via `worker.mjs`, `isAllowedOfficialUrl()` HTTPS allowlist, zero `innerHTML`/`eval` sinks, `404.html`, `favicon.svg`.
 
+## Privacy & Security
+
+See [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md), [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md), [docs/PRIVACY.md](docs/PRIVACY.md), [docs/RISK_REGISTER.md](docs/RISK_REGISTER.md), and [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+
+- Your profile, shortlist, and exported checklist stay in your browser tab.
+- Your chat messages and page data read by the assistant go directly to the LLM provider you choose in **⚙ AI model settings**.
+- Paperwork Desk receives **only** the short, non-personal scheme question shown on the consent card — never your profile or API key.
+
+## Quick start
+
+### Windows PowerShell
 ```powershell
-.\scripts\check-all.ps1
-.\scripts\check-all.ps1 -IncludeBrowser
+.\scripts\start-local.ps1
+# Site B: http://localhost:8081/   Site A: http://127.0.0.1:8080/
+.\scripts\stop-local.ps1
 ```
 
-## Reuse Paperwork Desk from your own agentic site
+### Bash (macOS / Linux / WSL)
+```bash
+node ../agentic-web/skills/agentify-website/scripts/serve_site.mjs site-b --port 8081 --open-as localhost &
+node ../agentic-web/skills/agentify-website/scripts/serve_site.mjs site-a --port 8080 --open-as 127.0.0.1 &
+```
 
-Add Paperwork Desk's network URL to your front agent's `tools`, add its origin to `allowed_peers`, and add an entry in `link_labels`:
+*(Always use two different host names locally — `127.0.0.1` and `localhost` — so saved key cookies stay isolated. Afterwards click **Delete setup** and close the tab.)*
+
+## Tests & Verification
+
+```powershell
+node --test "site-b/tests/*.test.mjs"
+node --test "site-a/tests/*.test.mjs"
+.\scripts\verify-headers.ps1
+```
+
+See [docs/CONFORMANCE.md](docs/CONFORMANCE.md) for real conformance and partner check results.
+
+## Project structure
+
+```text
+scheme-saathi/
+├── site-a/                  # Scheme Saathi (HTML, CSS, ES modules, HOCON, worker.mjs)
+│   ├── data/schemes.json
+│   ├── runtime/             # Unchanged copy from cognizant-ai-labs/agentic-web
+│   └── tests/               # screening, network_and_privacy, quality_and_a11y, security
+├── site-b/                  # Paperwork Desk (independent reusable read-only site)
+│   ├── bridge/bridge-actions.js
+│   ├── data/requirements.json
+│   ├── runtime/             # Unchanged copy from cognizant-ai-labs/agentic-web
+│   └── tests/
+├── scripts/                 # start-local.ps1, stop-local.ps1, check-all.*, verify-headers.ps1
+├── docs/                    # Architecture, risk, threat model, conformance, submission docs
+└── .github/                 # CI, CodeQL, issue/PR templates, CODEOWNERS
+```
+
+## Reuse Paperwork Desk from your own site
 
 ```json
 {
   "link_labels": {
-    "https://<site-b-host>/paperwork_desk": "Paperwork Desk"
+    "https://scheme-saathi-desk.scheme-saathi.workers.dev/paperwork_desk": "Paperwork Desk"
   },
-  "allowed_peers": ["https://<site-b-host>"],
-  "tools_entry": "https://<site-b-host>/paperwork_desk"
+  "allowed_peers": ["https://scheme-saathi-desk.scheme-saathi.workers.dev"],
+  "tools_entry": "https://scheme-saathi-desk.scheme-saathi.workers.dev/paperwork_desk"
 }
 ```
 
 ## Data sources & review status
 
-8 Indian central government schemes researched from official `.gov.in` / `.nic.in` portals on `2026-12-21`. See [`docs/DATA_REVIEW.md`](docs/DATA_REVIEW.md) for the human spot-check table before submission.
+8 Indian central government schemes sourced from official `.gov.in` / `.nic.in` portals. See [docs/DATA_REVIEW.md](docs/DATA_REVIEW.md) and [docs/HUMAN_CHECK.md](docs/HUMAN_CHECK.md).
 
-## Known limitations
+## Roadmap
+- Add more state-level schemes after human verification.
+- Add Hindi/Tamil/Telugu static UI translations beyond sample prompts.
 
-- Static hosting only; uses the `agentify-website` patched copy of the nsDeploy browser runtime unchanged.
-- `write` actions (`set_profile`, `shortlist_scheme`, `unshortlist_scheme`) run without a confirmation dialog in the reference runtime; all actions in this project are **reversible page-state only** (zero irreversible actions).
-- Each partner call uses the visitor's LLM tokens (max 4 per message, 1 per partner).
-- The consent card shows only the first 140 characters of a request; agent instructions cap requests below 140 characters, but the runtime itself does not filter request text.
-- "Always allow" applies to a host until the page is reloaded.
-- Published `.network.json` files (including instructions) are public by design.
-- The visitor's chosen LLM provider must support browser CORS.
-- Information only — always verify eligibility and documents on the official portal.
+## Contributing, License & Acknowledgements
 
-## Licence
-
-Choose and add a `LICENSE` file (Apache-2.0 or MIT) before publishing your repository.
+- See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md), and [CHANGELOG.md](CHANGELOG.md).
+- Licensed under [MIT](LICENSE) © 2026 Yathin.
+- Built for the **Open Agentic Web Challenge** using the portable **Neuro SAN** HOCON network format and the `cognizant-ai-labs/agentic-web` browser runtime.

@@ -1,4 +1,5 @@
 import { loadSchemesData } from "./schemes-store.js";
+import { isAllowedOfficialUrl } from "./url-safety.js";
 import {
   validateProfile,
   screenAllSchemes,
@@ -222,7 +223,7 @@ export class SaathiApp {
     }
     if (!gridEl) return;
 
-    gridEl.innerHTML = "";
+    gridEl.replaceChildren();
     for (const r of results) {
       const card = document.createElement("article");
       card.className = `scheme-card status-${r.status}`;
@@ -283,11 +284,16 @@ export class SaathiApp {
       });
 
       const src = document.createElement("a");
-      src.href = r.source_url;
-      src.target = "_blank";
-      src.rel = "noopener noreferrer";
-      src.className = "source-link";
-      src.textContent = "Official source ↗";
+      if (isAllowedOfficialUrl(r.source_url)) {
+        src.href = r.source_url;
+        src.target = "_blank";
+        src.rel = "noopener noreferrer";
+        src.className = "source-link";
+        src.textContent = "Official source ↗";
+      } else {
+        src.className = "source-link muted";
+        src.textContent = "Official source unavailable";
+      }
 
       actions.append(slBtn, docsBtn, src);
       card.append(top, min, benefit, rule, actions);

@@ -1,4 +1,5 @@
 import { loadRequirements, getSchemeList, findSchemeRequirements } from "./requirements-store.js";
+import { isAllowedOfficialUrl } from "./url-safety.js";
 
 export class DeskApp {
   static data = null;
@@ -56,7 +57,7 @@ export class DeskApp {
     );
 
     if (listEl) {
-      listEl.innerHTML = "";
+      listEl.replaceChildren();
       if (filtered.length === 0) {
         const empty = document.createElement("p");
         empty.className = "muted";
@@ -84,7 +85,7 @@ export class DeskApp {
     }
 
     if (detailEl) {
-      detailEl.innerHTML = "";
+      detailEl.replaceChildren();
       const selected =
         DeskApp.data.schemes.find((s) => s.id === DeskApp.selectedId) || filtered[0] || null;
       if (!selected) {
@@ -138,17 +139,22 @@ export class DeskApp {
 
       const links = document.createElement("div");
       links.className = "source-links";
-      const applyLink = document.createElement("a");
-      applyLink.href = selected.where_to_apply;
-      applyLink.target = "_blank";
-      applyLink.rel = "noopener noreferrer";
-      applyLink.textContent = `Official apply portal: ${selected.where_to_apply}`;
-      const srcLink = document.createElement("a");
-      srcLink.href = selected.source_url;
-      srcLink.target = "_blank";
-      srcLink.rel = "noopener noreferrer";
-      srcLink.textContent = `Scheme source: ${selected.source_url}`;
-      links.append(applyLink, srcLink);
+      if (isAllowedOfficialUrl(selected.where_to_apply)) {
+        const applyLink = document.createElement("a");
+        applyLink.href = selected.where_to_apply;
+        applyLink.target = "_blank";
+        applyLink.rel = "noopener noreferrer";
+        applyLink.textContent = `Official apply portal: ${selected.where_to_apply}`;
+        links.appendChild(applyLink);
+      }
+      if (isAllowedOfficialUrl(selected.source_url)) {
+        const srcLink = document.createElement("a");
+        srcLink.href = selected.source_url;
+        srcLink.target = "_blank";
+        srcLink.rel = "noopener noreferrer";
+        srcLink.textContent = `Scheme source: ${selected.source_url}`;
+        links.appendChild(srcLink);
+      }
 
       const disc = document.createElement("p");
       disc.className = "disclaimer";

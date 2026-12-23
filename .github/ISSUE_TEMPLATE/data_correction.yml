@@ -1,0 +1,22 @@
+name: Scheme data correction
+description: Report an outdated or incorrect scheme rule or document list
+labels: ["data"]
+body:
+  - type: input
+    id: scheme
+    attributes:
+      label: Scheme ID (e.g. pm-kisan, ssy)
+    validations:
+      required: true
+  - type: input
+    id: official_url
+    attributes:
+      label: Official .gov.in / .nic.in URL
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Current value vs official value
+    validations:
+      required: true

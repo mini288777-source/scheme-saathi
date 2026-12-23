@@ -1,0 +1,10 @@
+name: Feature request
+description: Suggest an improvement to Scheme Saathi or Paperwork Desk
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe your idea
+    validations:
+      required: true

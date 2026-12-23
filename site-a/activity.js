@@ -91,7 +91,7 @@ export class ActivityPanel {
         clearActiveClasses();
         const list = document.getElementById("activity-timeline");
         const empty = document.getElementById("activity-empty");
-        if (list) list.innerHTML = "";
+        if (list) list.replaceChildren();
         if (empty) empty.hidden = false;
       });
     }
