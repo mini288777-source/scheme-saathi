@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_verified": "2026-12-21",
+  "last_verified": "2026-12-23",
   "disclaimer": "Information only. Confirm on the official site before applying.",
   "schemes": [
     {
@@ -9,7 +9,7 @@
       "ministry": "Ministry of Agriculture & Farmers Welfare",
       "source_url": "https://pmkisan.gov.in",
       "where_to_apply": "https://pmkisan.gov.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": true,
       "documents": [
         { "name": "Aadhaar Card", "note": "Mandatory for identity authentication and e-KYC via UIDAI." },
@@ -31,7 +31,7 @@
       "ministry": "Ministry of Health & Family Welfare (National Health Authority)",
       "source_url": "https://pmjay.gov.in",
       "where_to_apply": "https://beneficiary.nha.gov.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": true,
       "documents": [
         { "name": "Aadhaar Card", "note": "Required for identity verification and e-KYC." },
@@ -53,7 +53,7 @@
       "ministry": "Ministry of Petroleum & Natural Gas",
       "source_url": "https://www.pmuy.gov.in",
       "where_to_apply": "https://www.pmuy.gov.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": true,
       "documents": [
         { "name": "Ujjwala KYC application form", "note": "Filled and signed (downloadable in regional languages from pmuy.gov.in)." },
@@ -78,7 +78,7 @@
       "ministry": "Ministry of Finance (DFS / PFRDA)",
       "source_url": "https://jansuraksha.gov.in",
       "where_to_apply": "https://jansuraksha.gov.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": true,
       "documents": [
         { "name": "APY Registration Form", "note": "Duly filled and signed (available via bank branch, post office, or jansuraksha.gov.in)." },
@@ -100,7 +100,7 @@
       "ministry": "Ministry of Finance (Department of Financial Services)",
       "source_url": "https://www.financialservices.gov.in",
       "where_to_apply": "https://www.jansamarth.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": true,
       "documents": [
         { "name": "Mudra loan application form with photos", "note": "Select tier: Shishu, Kishor, or Tarun." },
@@ -124,7 +124,7 @@
       "ministry": "Ministry of Finance (Department of Financial Services)",
       "source_url": "https://pmjdy.gov.in",
       "where_to_apply": "https://pmjdy.gov.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": false,
       "documents": [
         { "name": "Aadhaar Card (sufficient alone)", "note": "No other ID document is required if you have Aadhaar (self-certify if current address differs)." },
@@ -144,14 +144,14 @@
       "ministry": "Ministry of Finance (National Savings Institute)",
       "source_url": "https://www.nsiindia.gov.in",
       "where_to_apply": "https://www.nsiindia.gov.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": true,
       "documents": [
         { "name": "Sukanya Samriddhi Account Opening Form (Form-1)", "note": "Available at Post Offices, authorized banks, or nsiindia.gov.in." },
         { "name": "Birth certificate of the girl child", "note": "Issued by a municipal authority or authorized registry." },
         { "name": "Parent/guardian identity proof", "note": "Aadhaar Card, PAN Card, Voter ID, or Passport." },
         { "name": "Parent/guardian address proof", "note": "Official proof matching current residential address." },
-        { "name": "Initial deposit (₹250 minimum)", "note": "Annual deposits up to ₹1.5 lakh in multiples of ₹50." }
+        { "name": "Initial deposit (₹250 minimum)", "note": "Annual deposits up to ₹1.5 lakh; confirm exact deposit multiple (₹50 vs ₹100) on nsiindia.gov.in." }
       ],
       "steps": [
         "Obtain Form-1 from a designated Post Office, authorized commercial bank, or https://www.nsiindia.gov.in.",
@@ -166,7 +166,7 @@
       "ministry": "Ministry of Rural Development",
       "source_url": "https://pmayg.nic.in",
       "where_to_apply": "https://pmayg.nic.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": true,
       "documents": [
         { "name": "Aadhaar Card and consent", "note": "Head of household and family members' Aadhaar with consent/biometric auth." },

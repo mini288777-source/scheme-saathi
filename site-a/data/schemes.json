@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_verified": "2026-12-21",
+  "last_verified": "2026-12-23",
   "disclaimer": "Information only. Confirm on the official site before applying.",
   "schemes": [
     {
@@ -9,7 +9,7 @@
       "short_name": "PM-KISAN",
       "ministry": "Ministry of Agriculture & Farmers Welfare",
       "source_url": "https://pmkisan.gov.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": true,
       "benefit_summary": "₹6,000 per year in three equal installments of ₹2,000 directly into the bank account via DBT for eligible landholding farmer families.",
       "rules": {
@@ -24,13 +24,13 @@
       "short_name": "Ayushman Bharat PM-JAY",
       "ministry": "Ministry of Health & Family Welfare (National Health Authority)",
       "source_url": "https://pmjay.gov.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": true,
       "benefit_summary": "Cashless health cover of up to ₹5 lakh per family per year for secondary and tertiary hospitalization at empanelled public and private hospitals.",
       "rules": {
         "min_age": 0
       },
-      "rule_notes": "All citizens aged 70 and above are eligible regardless of income. For citizens under 70, eligibility depends on SECC rural deprivation parameters, urban worker categories, or state-specific lists—confirm at beneficiary.nha.gov.in."
+      "rule_notes": "All citizens aged 70 and above are eligible for the Ayushman Vay Vandana Card regardless of income (those under CGHS/ECHS/Ayushman CAPF must choose one scheme). For citizens under 70, eligibility depends on SECC rural deprivation parameters, urban worker categories, or state-specific lists—confirm at beneficiary.nha.gov.in."
     },
     {
       "id": "pmuy",
@@ -38,7 +38,7 @@
       "short_name": "PM Ujjwala Yojana",
       "ministry": "Ministry of Petroleum & Natural Gas",
       "source_url": "https://www.pmuy.gov.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": true,
       "benefit_summary": "Free LPG connection for adult women from eligible economically weaker/poor households with no existing LPG connection in the household.",
       "rules": {
@@ -53,14 +53,14 @@
       "short_name": "Atal Pension Yojana",
       "ministry": "Ministry of Finance (DFS / PFRDA)",
       "source_url": "https://jansuraksha.gov.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": true,
       "benefit_summary": "Guaranteed minimum monthly pension of ₹1,000 to ₹5,000 starting at age 60, depending on contribution amount, with spouse pension and nominee wealth return.",
       "rules": {
         "min_age": 18,
         "max_age": 40
       },
-      "rule_notes": "Open to Indian citizens aged 18–40 with a savings bank or post office account and auto-debit mandate. Income-tax payers (current or past) are not eligible; tax status must be confirmed by the applicant."
+      "rule_notes": "Open to Indian citizens aged 18–40 with a savings bank or post office account and auto-debit mandate. From October 1, 2022, citizens who are or have been income-tax payers are not eligible to join; tax status must be confirmed by the applicant."
     },
     {
       "id": "pmmy",
@@ -68,7 +68,7 @@
       "short_name": "PM Mudra Yojana",
       "ministry": "Ministry of Finance (Department of Financial Services)",
       "source_url": "https://www.financialservices.gov.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": true,
       "benefit_summary": "Collateral-free institutional credit for non-corporate, non-farm micro/small enterprises: Shishu (up to ₹50,000), Kishor (₹50,000–₹5 lakh), Tarun (₹5–₹10 lakh), and Tarun Plus (₹10–₹20 lakh for prior Tarun repayers).",
       "rules": {
@@ -83,9 +83,9 @@
       "short_name": "PM Jan Dhan Yojana",
       "ministry": "Ministry of Finance (Department of Financial Services)",
       "source_url": "https://pmjdy.gov.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": false,
-      "benefit_summary": "Zero-minimum-balance BSBD savings account with RuPay debit card, accidental insurance cover of ₹2 lakh on eligible new accounts, DBT readiness, and overdraft up to ₹10,000 for eligible accounts.",
+      "benefit_summary": "Zero-minimum-balance BSBD savings account with RuPay debit card, accidental insurance cover of ₹2 lakh for accounts opened after Aug 28, 2018 (₹1 lakh for earlier accounts), DBT readiness, and overdraft up to ₹10,000 for eligible accounts.",
       "rules": {
         "min_age": 10
       },
@@ -97,7 +97,7 @@
       "short_name": "Sukanya Samriddhi Yojana",
       "ministry": "Ministry of Finance (National Savings Institute)",
       "source_url": "https://www.nsiindia.gov.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": true,
       "benefit_summary": "Long-term small savings account opened by a parent/guardian in the name of a girl child (minimum initial deposit ₹250; annual limit ₹1.5 lakh).",
       "rules": {
@@ -112,7 +112,7 @@
       "short_name": "PM Awas Yojana (Gramin)",
       "ministry": "Ministry of Rural Development",
       "source_url": "https://pmayg.nic.in",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "needs_human_check": true,
       "benefit_summary": "Financial assistance for houseless rural households and those living in kutcha/dilapidated houses to build a pucca house.",
       "rules": {

@@ -1,7 +1,7 @@
 # Conformance & Verification Report (`docs/CONFORMANCE.md`)
 
-Date: `2026-12-21`
-Reference repo: `D:\oaw\agentic-web` (commit `59efd72`)
+Date: `2026-12-23`
+Reference repo: `D:\oaw\agentic-web` (commit `6d14439`)
 Browser: `Chrome/159.0.8154.110`
 Node: `v24.16.0`
 
@@ -12,7 +12,7 @@ Node: `v24.16.0`
 | `build_network.mjs --check` | `site-b/paperwork_desk.hocon` | OK (up to date, 0 warnings) | `0` |
 | `build_network.mjs --check` | `site-a/scheme_saathi.hocon` | OK (up to date, 0 warnings) | `0` |
 | `node --test "site-b/tests/*.test.mjs"` | Site B unit tests | 5 passed, 0 failed | `0` |
-| `node --test "site-a/tests/*.test.mjs"` | Site A unit tests (screening + privacy) | 8 passed, 0 failed | `0` |
+| `node --test "site-a/tests/*.test.mjs"` | Site A unit tests (screening + privacy + quality/a11y) | 11 passed, 0 failed | `0` |
 | `check_partner.mjs` | `http://localhost:8081/paperwork_desk --origin http://127.0.0.1:8080` | `OK: ... can be called from http://127.0.0.1:8080.` | `0` |
 | `check_partner.mjs` | `http://127.0.0.1:8080/scheme_saathi` | `OK: ... can be called from other sites.` | `0` |
 | `check_site.mjs --local-site` | `http://127.0.0.1:8080/` (Site A) | `Result: PASS.` (P1/P3/P5/P6 PASS; P2 skipped — no key) | `0` |

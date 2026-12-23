@@ -141,13 +141,18 @@ export class ActivityPanel {
 
       if (ev.phase === "end" && ev.kind === "tool") {
         if (ev.status === "error") {
-          const isTimeout = /timeout|deadline|90/i.test(String(ev.error || ""));
-          ActivityPanel.append(
-            "error",
-            isTimeout ? `Timeout: ${ev.tool}` : `Tool failed: ${ev.tool}`,
-            String(ev.error || "Unknown error").slice(0, 140),
-            ev.wall
-          );
+          const errStr = String(ev.error || "Unknown error");
+          const isTimeout = /timeout|deadline|90/i.test(errStr);
+          const isRateLimit = /429|rate limit|quota/i.test(errStr);
+          const isUnreachable = /failed to fetch|networkerror|unreachable/i.test(errStr);
+          const prefix = isTimeout
+            ? `Timeout: ${ev.tool}`
+            : isRateLimit
+            ? `Rate limit: ${ev.tool}`
+            : isUnreachable
+            ? `Partner unreachable: ${ev.tool}`
+            : `Tool failed: ${ev.tool}`;
+          ActivityPanel.append("error", prefix, errStr.slice(0, 140), ev.wall);
           if (String(ev.tool || "").includes("paperwork_desk")) {
             setNodeState("paperwork_desk", "error");
             setEdgeState("partner", "error");

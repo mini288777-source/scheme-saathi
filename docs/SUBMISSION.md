@@ -1,27 +1,46 @@
 # Devpost Submission Pack (`docs/SUBMISSION.md`)
 
-> Fill in the `<...>` placeholders after Phase 6 deployment and your live browser test. Claim only what you demonstrated.
+> All URLs and your name were left blank, so clearly marked `TODO` placeholders remain below. Claim only what you actually demonstrated in your live browser.
 
-## Project Name
-**Scheme Saathi** (with independent partner site **Paperwork Desk**)
+## Devpost Fields (ready to paste after filling TODOs)
 
-## One-line Tagline
-Find the Indian government schemes you qualify for, and exactly what paperwork to carry, without handing your personal details to anyone.
+- **Project Name:** Scheme Saathi (with independent partner site Paperwork Desk)
+- **Tagline:** Find the Indian government schemes you qualify for, and exactly what paperwork to carry, without handing your personal details to anyone.
+- **Site A Live URL (Scheme Saathi):** `TODO: https://<site-a-host>/`
+- **Site B Live URL (Paperwork Desk):** `TODO: https://<site-b-host>/`
+- **GitHub Repository URL:** `TODO: https://github.com/<you>/scheme-saathi`
+- **YouTube Demo Video URL (< 2 min, own voice):** `TODO: https://youtu.be/<video-id>`
+- **Otari Account Email & Feedback (only if Mozilla Otari was used):** `TODO: <email> + 1–2 sentences on a real problem faced and how it could improve`
 
-## Description
-- **Problem:** Indian citizens (farmers, women entrepreneurs, students, senior citizens) and CSC/NGO volunteers miss welfare benefits because eligibility rules and document lists are scattered across many portals, and screening tools often collect personal data.
-- **Why two independent agentic sites:**
-  - **Site A (`scheme_saathi`)** keeps the citizen's profile and deterministic JavaScript eligibility rules inside the browser tab.
-  - **Site B (`paperwork_desk`)** is a separately maintained, independently hosted read-only agent site publishing verified document lists and official application steps. Another team can update it without touching Site A, and any other conforming site can reuse it via its bridge (`callerOrigins: ["*"]`).
-- **How a cross-site call works:** When a visitor asks for required documents, Site A asks to contact Site B. A consent card displays Site B's host and the exact short, non-personal request (under 140 characters, scheme name only). On approval, Site B's network JSON runs **inside the visitor's browser** on the visitor's own LLM router and key. Site B never sees the citizen's profile or API key.
-- **What is real:** 8 Indian central government schemes researched from official `.gov.in` / `.nic.in` portals (`docs/DATA_REVIEW.md`); deterministic JS rule engine with unit tests; real `TraceBus` live activity SVG graph; real cross-origin `check_partner.mjs` and Chrome `check_site.mjs` checks (see `docs/CONFORMANCE.md`).
-- **Impact & shared tools:** Reusable public read-only peer network (`paperwork_desk`), open JSON data schemas for schemes and document requirements, and local verification scripts (`scripts/check-all.ps1` and `scripts/check-all.sh`).
+## Project Description (copy-paste)
 
-## Devpost Checklist
-- [ ] Public HTTPS URL for Site A (`https://<site-a-host>/`)
-- [ ] Public HTTPS URL for Site B (`https://<site-b-host>/`)
-- [ ] Public GitHub repository URL (`https://github.com/<you>/scheme-saathi`)
-- [ ] Public YouTube video (< 2 minutes, own voice, browser footage, no copyrighted music)
-- [ ] 8 real screenshots uploaded (see `docs/DEMO_SCRIPT.md`)
-- [ ] If Mozilla Otari was used: account email + 1–2 sentences on a real problem faced and how it could improve
-- [ ] Submit before target date **Jan 9, 2027** (final deadline **Jan 11, 2027, 9:30 PM IST / 16:00 UTC**)
+**Problem:** Indian citizens (farmers, women entrepreneurs, students, senior citizens) and CSC/NGO helpers miss government welfare benefits because eligibility rules and required documents are scattered across dozens of portals, and many screening tools ask for personal data.
+
+**Why two independent agentic sites:**
+- **Site A — Scheme Saathi (`scheme_saathi`)** keeps the citizen's profile and deterministic JavaScript eligibility rules strictly inside their browser tab.
+- **Site B — Paperwork Desk (`paperwork_desk`)** is a separately maintained, independently hosted read-only agent site publishing verified document lists, official application URLs, and step-by-step guidance. Another team can update it without touching Site A, and any conforming agentic site can reuse it (`callerOrigins: ["*"]`).
+
+**How a cross-site call works (Open Agentic Web):**
+When a visitor asks for required documents, Site A asks to contact Paperwork Desk. A consent card displays Site B's host and the exact short, non-personal request (under 140 characters, scheme name only — never age, income, state, category, gender, name, phone, email, or Aadhaar). After approval, Site B's network JSON runs **inside the visitor's browser** on the visitor's own LLM router and key. Site B never sees the citizen's profile or API key.
+
+**What is real:**
+- 8 Indian central government schemes checked against official `.gov.in` / `.nic.in` portals (`docs/DATA_REVIEW.md`).
+- Deterministic JS screening engine with unit tests (`site-a/tests/`), privacy/instruction checks, and accessibility/state checks.
+- Live SVG network activity panel wired strictly to real browser runtime `TraceBus` events and consent callbacks.
+- Real cross-origin `check_partner.mjs` and Chrome `check_site.mjs` checks passing locally on two distinct host names (`127.0.0.1:8080` and `localhost:8081`).
+
+**Impact & reusable tools:**
+- Any agentic website can call `paperwork_desk` as a read-only peer network.
+- Open JSON schemas for schemes and document requirements.
+- Local verification scripts (`scripts/check-all.ps1` and `scripts/check-all.sh`).
+
+## 8 Screenshots You Still Need to Take (and Why Each Matters)
+
+1. **Site A landing hero + privacy promise** — Shows clear value proposition and calm civic design.
+2. **Profile form + screening results with status chips & deciding rules** — Proves local deterministic screening works transparently.
+3. **Assistant answer citing deciding rule + official `.gov.in` source** — Proves grounded answers, zero hallucinated rules.
+4. **Consent card naming Paperwork Desk host and exact non-personal request** — Core Open Agentic Web trust boundary proof.
+5. **Live network activity SVG + real timeline events during/after partner call** — Proves real `TraceBus` execution and partner delegation.
+6. **BYOK AI model settings panel (API key blurred/hidden)** — Confirms Tenet 3 (visitor's own router & key).
+7. **Site B (Paperwork Desk) page with checklist browser & reuse snippet** — Shows independent second site and ecosystem reusability.
+8. **Live `check_site.mjs` `Result: PASS` output** — Proves Stage 1 conformance for judges.
