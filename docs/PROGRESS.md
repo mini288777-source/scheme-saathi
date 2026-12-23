@@ -11,16 +11,14 @@ Last updated: `2026-12-23`
 3. **Protocol name:** `nsdeploy` (`runtime/README.md`).
 4. **Runtime update (`6d14439`):** `engine.js` fails closed on `onConsent`, and `DeadlineClock` handles dialog pause properly. Synced into both sites.
 
-## Completed Pass (`2026-12-23`)
+## Latest Pass (`2026-12-23`)
 
 | Step | Status | Notes |
 | --- | --- | --- |
-| 1. Files | PASS (partial) | Added MIT `LICENSE` (2026, Yathin). `AGENTS.md` / `GEMINI.md` still need to be placed in repo root if desired. |
-| 2. SSY check | PASS | Verified *Sukanya Samriddhi Account Scheme, 2019* on `nsiindia.gov.in`: subsequent deposits in **multiples of ₹50**. Updated `site-b/data/requirements.json` and `docs/DATA_REVIEW.md`. |
-| 3. Enriched claims | PASS | Sourced official lines for `pm-jay` (Ayushman Vay Vandana 70+, CGHS/ECHS/CAPF choice), `apy` (Oct 1, 2022 tax-payer exclusion), and `pmjdy` (Aug 28, 2018 ₹2L cutoff) in `docs/DATA_REVIEW.md`. |
-| 4. Human checklist | PASS | Created `docs/HUMAN_CHECK.md` (8 rows, `ssy` and 3 enriched claims first). |
-| 5. Scripts | PASS | Created and tested `scripts/start-local.ps1` and `scripts/stop-local.ps1`. |
-| 6. GitHub push guide | PASS | Created `docs/PUSH_STEPS.md` (no push executed). |
-| 7. Deploy | SKIPPED (URLs blank) | Live URLs blank; `docs/DEPLOY_STEPS.md` unchanged and ready. |
-| 8. Submission docs | PASS (with TODOs) | Updated `docs/SUBMISSION.md`; `DEVPOST_PASTE.md` skipped until live URLs are filled. |
-| 9. Final checks & commit | PASS | See real output in final report. |
+| 1. Agent files (`AGENTS.md`, `GEMINI.md`) | STOPPED (honest report) | Exact verbatim original text not extractable from `transcript.jsonl` / `transcript_full.jsonl` on disk; per instructions, did not fabricate or paraphrase. Human must save the original file to repo root. |
+| 2. Branch rename | PASS | Renamed local branch `master` → `main` (`git branch -M main`). Verified `docs/PUSH_STEPS.md` already uses `main`. |
+| 3. Data corrections | SKIPPED (none supplied) | All `MY FACTS` fields were blank; no values changed, human boxes unticked. |
+| 4. Deploy URLs | SKIPPED (URLs blank) | Site A & Site B live URLs were blank; `http://localhost:8081` remains for local dev. |
+| 5. Live links check | SKIPPED (URLs blank) | No live URLs provided to fetch. |
+| 6. Submission docs | SKIPPED (URLs blank) | `TODO` placeholders preserved in `docs/SUBMISSION.md`; `docs/DEVPOST_PASTE.md` not created yet. |
+| 7. Final checks & commit | PASS | See final report for exact real output. |
