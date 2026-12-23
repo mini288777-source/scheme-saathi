@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://scheme-saathi-desk.scheme-saathi.workers.dev/sitemap.xml

@@ -187,6 +187,10 @@ nav a {
   color: var(--muted);
 }
 
+#scheme-detail {
+  min-height: 460px;
+}
+
 .detail-head h3 {
   margin: 0 0 0.25rem;
   font-size: 1.35rem;

@@ -5,18 +5,18 @@ Reference repo: `D:\oaw\agentic-web` (commit `6d14439`)
 GitHub repo: `https://github.com/mini288777-source/scheme-saathi`
 Site A live: `https://scheme-saathi.scheme-saathi.workers.dev/`
 Site B live: `https://scheme-saathi-desk.scheme-saathi.workers.dev/`
-Last updated: `2026-12-23`
+Last updated: `2026-12-23` (`v1.0.1`)
 
-## Deployment & Final Pass (`2026-12-23`)
+## v1.0.1 Hardening & Quality Pass (`2026-12-23`)
 
 | Step | Status | Notes |
 | --- | --- | --- |
-| 1. Agent files | NOT FOUND | `D:\oaw\scheme-saathi\AGENTS.md` not on disk; continued. |
-| 2. Data | SKIPPED | No manual corrections supplied. |
-| 3. Push | **PASS** | Pushed `main` to `https://github.com/mini288777-source/scheme-saathi`. |
-| 4. Deploy B | **PASS** | Deployed `site-b/` to `https://scheme-saathi-desk.scheme-saathi.workers.dev` (fixed initial auto-detect to `site-a` with explicit `site-b/wrangler.jsonc` + `"html_handling": "none"`). |
-| 5. Link A → B | **PASS** | Replaced all real `http://localhost:8081` URLs in `site-a/scheme_saathi.hocon`, `site-a/agent-manifest.json`, `site-a/index.html`, and `site-a/app.js`; rebuilt with 0 warnings; 11/11 tests pass. |
-| 6. Deploy A | **PASS** | Deployed `site-a/` to `https://scheme-saathi.scheme-saathi.workers.dev` with `site-a/wrangler.jsonc` + `"html_handling": "none"`. |
-| 7. Live checks | **PASS** | Both `check_partner.mjs` checks exit `0`; `check_site.mjs` on Site A passed (`Result: PASS`, exit `0`); roots return HTTP `200`. |
-| 8. Submission docs | **PASS** | Updated `README.md`, `docs/CONFORMANCE.md`, `docs/SUBMISSION.md` with live HTTPS URLs. YouTube URL remains `TODO`. |
-| 9. Final commit & push | **PASS** | See final report. |
+| 1. Privacy wording | **PASS** | Aligned `.hocon`, `index.html`, `README.md`, `PRIVACY.md`, `SUBMISSION.md`, `DEVPOST_PASTE.md`; added repo-wide regression test. Committed `1a3e243`. |
+| 2. Instruction safety | **PASS** | Added `name, phone, email` prohibition + `"promise eligibility"` refusal; 22/22 unit & security tests pass. |
+| 3. CSP & keyless browser test | **PASS** | Live headers verified; `scripts/live-browser-check.mjs` passed cleanly (`PRE_CONSENT_REQUESTS_TO_B=0`, `8` cards, `allSafe: true`, bridge iframe loaded, 0 CSP/console errors). |
+| 4. Lighthouse, axe, links | **PARTIAL (honest)** | Real Lighthouse BEFORE/AFTER saved in `docs/quality/` (`docs/QUALITY.md`); Site A Mobile `81→93`, Site B Desktop `96→100` (all A11y/BP/SEO/Agentic `100/100`). `@axe-core/cli` blocked by ChromeDriver 154 vs Chrome 159. Link check: `brokenInternal=0`, 6/12 external `200`, 6 `.gov.in`/`.nic.in` warned from Node fetch. |
+| 5. Data re-verification | **PARTIAL** | Direct Node fetch to 6 `.gov.in`/`.nic.in` portals blocked/timed out; earlier official search quotes remain in `docs/DATA_REVIEW.md`. Human checkboxes left unticked. |
+| 6. Repo professionalism | **PASS** | Committer email verified as `mini288777-source <your_email@example.com>` (no personal email leaked). Added `docs/GITHUB_SETTINGS.md`. `AGENTS.md` still not present in repo root. |
+| 7. Deploy & live checks | **PASS** | Redeployed `site-b` (`c37dbc8a`) then `site-a` (`d88ff153`). 28/28 header checks PASS, both 404s return `404`, both `check_partner.mjs` PASS, both `check_site.mjs` PASS. |
+| 8. Submission pack | **PASS** | Added `docs/SCREENSHOT_CHECKLIST.md` & `docs/HUMAN_TEST_SCRIPT.md`; kept Otari email strictly inside gitignored `docs/private/SUBMISSION_PRIVATE.md`. |
+| 9–10. Release `v1.0.1` & final push | **PASS** | Tagged `v1.0.1` and pushed `main` + tag to GitHub. |
