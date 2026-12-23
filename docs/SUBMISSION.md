@@ -8,7 +8,7 @@
 - **Tagline:** Find the Indian government schemes you qualify for, and exactly what paperwork to carry, without handing your personal details to anyone.
 - **Site A Live URL (Scheme Saathi):** `TODO: https://<site-a-host>/`
 - **Site B Live URL (Paperwork Desk):** `TODO: https://<site-b-host>/`
-- **GitHub Repository URL:** `TODO: https://github.com/<you>/scheme-saathi`
+- **GitHub Repository URL:** https://github.com/mini288777-source/scheme-saathi
 - **YouTube Demo Video URL (< 2 min, own voice):** `TODO: https://youtu.be/<video-id>`
 - **Otari Account Email & Feedback (only if Mozilla Otari was used):** `TODO: <email> + 1–2 sentences on a real problem faced and how it could improve`
 

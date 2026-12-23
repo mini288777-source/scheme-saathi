@@ -2,6 +2,7 @@
 
 Workspace: `D:\oaw\scheme-saathi`
 Reference repo: `D:\oaw\agentic-web` (commit `6d14439`)
+GitHub repo: `https://github.com/mini288777-source/scheme-saathi`
 Last updated: `2026-12-23`
 
 ## Differences between `AGENTS.md` and `agentic-web` repo (repo wins)
@@ -15,10 +16,9 @@ Last updated: `2026-12-23`
 
 | Step | Status | Notes |
 | --- | --- | --- |
-| 1. Agent files (`AGENTS.md`, `GEMINI.md`) | STOPPED (honest report) | Exact verbatim original text not extractable from `transcript.jsonl` / `transcript_full.jsonl` on disk; per instructions, did not fabricate or paraphrase. Human must save the original file to repo root. |
-| 2. Branch rename | PASS | Renamed local branch `master` → `main` (`git branch -M main`). Verified `docs/PUSH_STEPS.md` already uses `main`. |
-| 3. Data corrections | SKIPPED (none supplied) | All `MY FACTS` fields were blank; no values changed, human boxes unticked. |
-| 4. Deploy URLs | SKIPPED (URLs blank) | Site A & Site B live URLs were blank; `http://localhost:8081` remains for local dev. |
-| 5. Live links check | SKIPPED (URLs blank) | No live URLs provided to fetch. |
-| 6. Submission docs | SKIPPED (URLs blank) | `TODO` placeholders preserved in `docs/SUBMISSION.md`; `docs/DEVPOST_PASTE.md` not created yet. |
-| 7. Final checks & commit | PASS | See final report for exact real output. |
+| 1. Agent files | NOT FOUND | `D:\oaw\scheme-saathi\AGENTS.md` did not exist on disk; continued per instructions. |
+| 2. Data | SKIPPED | No corrections supplied. |
+| 3. Push | **PASS** | Added remote `origin` (`https://github.com/mini288777-source/scheme-saathi.git`), pushed `main` (`PUSH_EXIT=0`). |
+| 4–7. Deploy B, link A→B, deploy A, live checks | **STOPPED (login missing)** | `npx wrangler whoami` returned `You are not authenticated. Please run wrangler login.` Stopped per hard-stop rules. |
+| 8. Submission | **PARTIAL** | Added real GitHub URL to `README.md` and `docs/SUBMISSION.md`; live URLs and YouTube URL remain `TODO`. |
+| 9. Final | **PASS** | Updated docs committed and pushed to `origin/main`. |

@@ -27,6 +27,7 @@
 - Site A manifest / network: `https://<site-a-host>/agent-manifest.json` · `https://<site-a-host>/scheme_saathi`
 - Site B (Paperwork Desk): `https://<site-b-host>/`
 - Site B manifest / network: `https://<site-b-host>/agent-manifest.json` · `https://<site-b-host>/paperwork_desk`
+- GitHub Repository: https://github.com/mini288777-source/scheme-saathi
 
 ## Privacy & security model
 
