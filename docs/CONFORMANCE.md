@@ -16,8 +16,12 @@ Node: `v24.16.0`
 | `curl.exe -s -o NUL -w "%{http_code}"` | Both live roots | `A root: 200`, `B root: 200` | `0` |
 
 ## Issue Found & Fixed During Live Deploy
-- Cloudflare's default `html_handling` redirected `/bridge/action-bridge.html` → `/bridge/action-bridge`, causing relative script resolution to hit a 404 on Site A (`runtime/action-bridge.js`).
-- **Fix:** Added `"html_handling": "none"` to both `site-a/wrangler.jsonc` and `site-b/wrangler.jsonc` and redeployed both workers. Re-running `check_partner.mjs` passed with exit `0` on both sites (`Site A` returned `200` on `/bridge/action-bridge.html` and `/runtime/action-bridge.js` with zero warnings).
+1. Cloudflare's default `html_handling` redirected `/bridge/action-bridge.html` → `/bridge/action-bridge`, causing relative script resolution to hit a 404 on Site A (`runtime/action-bridge.js`).
+2. Setting `"html_handling": "none"` alone fixed the bridge redirect but caused `/` to return `404 Not Found` on both sites.
+- **Final fix:** Added an 8-line `worker.mjs` to both `site-a/` and `site-b/` mapping `/` → `/index.html` while keeping `"html_handling": "none"` in `wrangler.jsonc`.
+- **Verified live after redeploy:**
+  - `https://scheme-saathi.scheme-saathi.workers.dev/` → `HTTP/1.1 200 OK` · `/bridge/action-bridge.html` → `HTTP/1.1 200 OK` · `check_site.mjs` → **`Result: PASS`** (exit `0`)
+  - `https://scheme-saathi-desk.scheme-saathi.workers.dev/` → `HTTP/1.1 200 OK` · `/bridge/action-bridge.html` → `HTTP/1.1 200 OK` · `check_site.mjs` → **`Result: PASS`** (exit `0`)
 
 ## Local Build & Unit Tests
 - `build_network.mjs --check` (`site-b` & `site-a`): `OK: these files are up to date` (0 warnings, exit `0`).
